@@ -9,7 +9,7 @@ To set up a new react-native project with typescript execute:
 To install the Agora React Native SDK and UI Kit:
 
 ```bash
-> npm i react-native-agora agora-rn-uikit
+> npm i react-native-agora agora-rn-uikit agora-react-native-rtm
 ```
 
 ### Android
