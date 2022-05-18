@@ -2,23 +2,28 @@
 ## Basic Example 
 ```jsx
 import React, {useState} from 'react';
-import AgoraUIKit, {PropsInterface} from 'agora-rn-uikit';
+import {Text} from 'react-native';
+import AgoraUIKit, {AgoraUIKitProps} from 'agora-rn-uikit';
 
 const App = () => {
   const [videoCall, setVideoCall] = useState(true);
-  const props: PropsInterface = {
-    rtcProps: {
+  const props: AgoraUIKitProps = {
+    connectionData: {
       appId: '<Agora App ID>',
       channel: 'test',
     },
-    callbacks: {
+    rtcCallbacks: {
       EndCall: () => setVideoCall(false),
     },
   };
-
   return videoCall ? (
-    <AgoraUIKit rtcProps={props.rtcProps} callbacks={props.callbacks} />
-  ) : null;
+    <AgoraUIKit
+      connectionData={props.connectionData}
+      rtcCallbacks={props.rtcCallbacks}
+    />
+  ) : (
+    <Text onPress={() => setVideoCall(true)}>Start Call</Text>
+  );
 };
 export default App;
 ```
@@ -31,7 +36,7 @@ This is an example of a few properties being assigned, and then applied to Agora
 ```jsx
 const App = () => {
   ...
-  const props: PropsInterface = {
+  const props: AgoraUIKitProps = {
     styleProps: {
       localBtnContainer: {
         backgroundColor: '#fff',
@@ -69,8 +74,8 @@ import {SafeAreaView, Text, TouchableOpacity} from 'react-native';
 
 const App = () => {
   const [videoCall, setVideoCall] = useState(true);
-  const props: PropsInterface = {
-    rtcProps: {
+  const props: AgoraUIKitProps = {
+    connectionData: {
       appId: '<Agora App ID>',
       channel: 'test',
     },
@@ -131,7 +136,7 @@ const App = () => {
       },
       UIKitContainer: {height: '94%'},
     },
-    callbacks: {
+    rtcCallbacks: {
       EndCall: () => setVideoCall(false),
     },
   };
@@ -143,8 +148,8 @@ const App = () => {
         <>
           <AgoraUIKit
             styleProps={props.styleProps}
-            rtcProps={props.rtcProps}
-            callbacks={props.callbacks}
+            connectionData={props.connectionData}
+            rtcCallbacks={props.rtcCallbacks}
           />
         </>
       ) : (
@@ -196,7 +201,7 @@ You can select individual components of the UI Kit and use them to build your ow
 ```jsx
 import React, {useState} from 'react';
 import {ScrollView, View} from 'react-native';
-import {PropsInterface} from 'agora-rn-uikit';
+import {AgoraUIKitProps} from 'agora-rn-uikit';
 import {
   MaxVideoView,
   MinVideoView,
@@ -208,12 +213,12 @@ import styles from 'agora-rn-uikit/src/Style';
 
 const App = () => {
   const [videoCall, setVideoCall] = useState(true);
-  const props: PropsInterface = {
-    rtcProps: {
+  const props: AgoraUIKitProps = {
+    connectionData: {
       appId: '<Agora App ID>',
       channel: 'test',
     },
-    callbacks: {
+    rtcCallbacks: {
       EndCall: () => setVideoCall(false),
     },
   };
